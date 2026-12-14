@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smart-study-guide-assistant"
+version = "0.1.0"
+description = "A grounded study-guide writing workflow with human approval."
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn[standard]>=0.30,<1",
+    "sqlalchemy>=2.0,<3",
+    "pydantic-settings>=2.5,<3",
+    "email-validator>=2.2,<3",
+    "python-multipart>=0.0.12",
+    "pwdlib[argon2]>=0.2,<1",
+    "PyJWT>=2.9,<3",
+    "langgraph>=0.2,<2",
+    "langgraph-checkpoint-sqlite>=2,<4",
+]
+
+[project.optional-dependencies]
+ai = ["crewai[google-genai]>=0.86"]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+app = ["static/*.html", "static/*.css", "static/*.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

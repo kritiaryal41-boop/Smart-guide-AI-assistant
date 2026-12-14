@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f8fc">
+    <meta name="description" content="Turn your technical notes into clear, reviewed study guides.">
+    <title>Studywise — Your technical learning workspace</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Studywise home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M5 8.5c4.3-1.6 8-.8 11 1.8v14c-3-2.6-6.7-3.4-11-1.8v-14Z" />
+            <path d="M27 8.5c-4.3-1.6-8-.8-11 1.8v14c3-2.6 6.7-3.4 11-1.8v-14Z" />
+            <path d="M16 10.3v14" />
+          </svg>
+        </span>
+        <span>studywise<span class="brand-period">.</span></span>
+      </a>
+      <div class="topbar-actions">
+        <a class="text-link" href="/docs" target="_blank" rel="noreferrer">API docs <span aria-hidden="true">↗</span></a>
+        <button id="signout-button" class="button button-quiet hidden" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="auth-view" class="landing">
+        <div class="landing-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR NOTES, MADE CLEAR</span>
+          <h1>Make learning<br>feel <span class="accent-text">lighter.</span></h1>
+          <p class="landing-description">
+            Turn the technical notes you already have into focused study guides,
+            shaped for the way you learn.
+          </p>
+          <div class="landing-points">
+            <div class="landing-point">
+              <span class="point-icon point-icon-purple" aria-hidden="true">✦</span>
+              <div><strong>Grounded in your notes</strong><span>Stay focused on the source material you provide.</span></div>
+            </div>
+            <div class="landing-point">
+              <span class="point-icon point-icon-mint" aria-hidden="true">✓</span>
+              <div><strong>Yours to review</strong><span>Refine and approve every guide before downloading.</span></div>
+            </div>
+          </div>
+          <p class="landing-footnote">A calm little corner for your next big idea.</p>
+        </div>
+
+        <div class="auth-card">
+          <div class="auth-card-heading">
+            <span class="card-sparkle" aria-hidden="true">✳</span>
+            <p class="eyebrow">YOUR STUDY SPACE</p>
+            <h2 id="auth-title">Welcome back</h2>
+            <p id="auth-subtitle">Pick up where your curiosity left off.</p>
+          </div>
+          <div class="auth-tabs" role="tablist" aria-label="Account options">
+            <button id="login-tab" class="auth-tab active" type="button" role="tab" aria-selected="true">Sign in</button>
+            <button id="register-tab" class="auth-tab" type="button" role="tab" aria-selected="false">Create account</button>
+          </div>
+          <form id="auth-form">
+            <label class="field-label" for="auth-email">Email address</label>
+            <input id="auth-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            <label class="field-label password-label" for="auth-password">Password</label>
+            <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="10" placeholder="At least 10 characters" required>
+            <p id="password-hint" class="field-hint">Use at least 10 characters.</p>
+            <button id="auth-submit" class="button button-primary button-full" type="submit">
+              <span>Sign in</span><span aria-hidden="true">→</span>
+            </button>
+          </form>
+          <p class="auth-note"><span aria-hidden="true">▣</span> Your notes stay private to your account.</p>
+        </div>
+      </section>
+
+      <section id="dashboard" class="dashboard hidden">
+        <div class="dashboard-heading">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR PERSONAL WORKSPACE</span>
+            <h1>Good to see you<span class="accent-text">.</span></h1>
+            <p>Bring your notes. Leave with a clearer understanding.</p>
+          </div>
+          <div class="dashboard-stamp"><span aria-hidden="true">✦</span> One idea at a time</div>
+        </div>
+
+        <div class="workspace-grid">
+          <section class="panel upload-panel">
+            <div class="panel-heading">
+              <span class="step-number">01</span>
+              <div><h2>Bring your notes</h2><p>Start with a Markdown or plain text file.</p></div>
+            </div>
+            <label id="drop-zone" class="drop-zone" for="notes-file">
+              <input id="notes-file" type="file" accept=".md,.txt,text/plain,text/markdown">
+              <span class="upload-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v4A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-4" /></svg>
+              </span>
+              <strong>Drop a file here, or <span>browse</span></strong>
+              <small>Markdown or TXT · Up to 1 MB</small>
+            </label>
+            <p id="upload-message" class="inline-message" aria-live="polite"></p>
+            <div class="section-divider"><span>YOUR LIBRARY</span></div>
+            <div id="document-list" class="document-list">
+              <p class="empty-note">Your uploaded notes will show up here.</p>
+            </div>
+          </section>
+
+          <section class="panel create-panel">
+            <div class="panel-heading">
+              <span class="step-number">02</span>
+              <div><h2>Shape your guide</h2><p>Choose what you want to understand.</p></div>
+            </div>
+            <form id="generate-form">
+              <label class="field-label" for="source-document">Source notes</label>
+              <select id="source-document" name="document_id" required>
+                <option value="">Upload notes to get started</option>
+              </select>
+              <label class="field-label spaced-label" for="topic">What are you studying?</label>
+              <input id="topic" name="topic" maxlength="200" placeholder="e.g. LangGraph state and nodes" required>
+              <label class="field-label spaced-label" for="audience">Write this guide for</label>
+              <select id="audience" name="audience" required>
+                <option>Beginner</option>
+                <option>Junior Developer</option>
+                <option>Intermediate Learner</option>
+                <option>Technical Writer</option>
+                <option>Expert</option>
+              </select>
+              <button id="generate-button" class="button button-primary button-full generate-button" type="submit" disabled>
+                <span aria-hidden="true">✦</span> Create my study guide <span aria-hidden="true">→</span>
+              </button>
+              <p class="form-footnote">Your guide is drafted from your notes, then yours to review.</p>
+            </form>
+          </section>
+        </div>
+
+        <section class="library-section">
+          <div class="section-title-row">
+            <div><span class="eyebrow">YOUR LEARNING IN PROGRESS</span><h2>Study guides</h2></div>
+            <span id="job-count" class="count-pill">0 guides</span>
+          </div>
+          <div id="job-list" class="job-grid">
+            <div class="empty-state">
+              <span class="empty-state-icon" aria-hidden="true">✎</span>
+              <strong>Your first guide is waiting to happen.</strong>
+              <span>Choose a topic above and we’ll take it from there.</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="review-panel" class="panel review-panel hidden">
+          <div class="review-heading">
+            <div>
+              <span class="eyebrow">YOUR GUIDE, YOUR CALL</span>
+              <h2 id="review-title">Review your draft</h2>
+              <p id="review-subtitle"></p>
+            </div>
+            <span id="review-status" class="status-badge"></span>
+          </div>
+          <div id="critique-box" class="critique-box hidden">
+            <span aria-hidden="true">✦</span>
+            <div><strong>Review notes</strong><p id="critique-text"></p></div>
+          </div>
+          <div class="draft-toolbar"><span>STUDY GUIDE PREVIEW</span><span id="revision-label"></span></div>
+          <pre id="draft-preview" class="draft-preview"></pre>
+          <div id="review-actions" class="review-actions">
+            <form id="revision-form" class="revision-form">
+              <label class="field-label" for="review-feedback">Want a change? Tell us what to improve.</label>
+              <textarea id="review-feedback" name="feedback" maxlength="4000" rows="3" placeholder="For example: explain the difference between state and nodes more simply."></textarea>
+              <div class="review-buttons">
+                <button id="revise-button" class="button button-secondary" type="submit">Request a revision</button>
+                <button id="approve-button" class="button button-primary" type="button">Approve guide <span aria-hidden="true">✓</span></button>
+              </div>
+            </form>
+          </div>
+          <div id="approved-message" class="approved-message hidden">
+            <span><span aria-hidden="true">✓</span> This guide is approved and ready to keep.</span>
+            <button id="download-button" class="button button-primary" type="button">Download Markdown <span aria-hidden="true">↓</span></button>
+          </div>
+          <details class="revision-history">
+            <summary>Revision history <span id="revision-count-label"></span></summary>
+            <div id="revision-list"></div>
+          </details>
+        </section>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <footer class="footer"><span>studywise<span class="brand-period">.</span></span><span>Made for curious minds.</span><a href="/docs">Developer API docs</a></footer>
+  </body>
+</html>
